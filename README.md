@@ -46,6 +46,19 @@ Vibration was chosen over a buzzer because it is silent.
 | NEO-6M RX | NodeMCU D7 |
 | NEO-6M VCC, GND | NodeMCU 3.3V, GND |
 
+## Firmware
+
+| Sketch | Board | What it does |
+|---|---|---|
+| [`obstacle_alert`](firmware/obstacle_alert/) | Arduino Uno | Measures the distance about 16 times a second, ignores single bad echoes and pulses the motor using the table above |
+| [`gps_tracker`](firmware/gps_tracker/) | ESP8266 NodeMCU | Reads the GPS, rejects damaged or no-fix data, and shows the location on a web page with a Google Maps link |
+
+To use the tracker, put your Wi-Fi name and password at the top of `gps_tracker.ino`, upload it, and open the
+address it prints in the serial monitor (115200 baud) from a phone on the same Wi-Fi.
+
+> **Status:** the Uno sketch compiles and the distance and GPS logic passes
+> [`logic_test.cpp`](firmware/test/logic_test.cpp). This version has not been tested on the stick yet.
+
 ## 3D-printed case
 
 The case holds the Arduino, GPS and Wi-Fi modules together. It was designed in Tinkercad, sliced in Creality
